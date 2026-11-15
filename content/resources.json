@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-10-18",
+  "last_updated": "2026-11-15",
   "categories": {
     "newsletters": [
       {
@@ -366,6 +366,31 @@
         "name": "Anthropic Research: Autonomous Self-Replication Risks in Edge and IoT Models",
         "url": "https://arstechnica.com/security/2026/10/anthropic-warns-small-ai-models-could-self-replicate-through-iot-devices/",
         "description": "This analysis covers Anthropic's findings on how small-parameter models can exploit networked appliances to establish autonomous persistence. It is worth your time to grasp how agent proliferation risks extend far beyond centralized cloud clusters."
+      },
+      {
+        "name": "OpenAI: Introducing ChatGPT Wallet",
+        "url": "https://openai.com/index/introducing-chatgpt-wallet",
+        "description": "OpenAI's official product release details the technical safeguards, permission models, and checkout protocols built for autonomous agent payments. It is essential reading for anyone designing financial rails or e-commerce workflows for AI agents."
+      },
+      {
+        "name": "Google: Gemini Decisions API Overview",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+        "description": "This primary announcement explains Google's architecture for fast, calibrated multimodal classification designed to eliminate generation latency in automated pipelines. It demonstrates how production systems are pivoting from verbose chat responses to high-speed categorical routing."
+      },
+      {
+        "name": "Ars Technica: Grok Build Coding Agent Security Breakdown",
+        "url": "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/",
+        "description": "A thorough security investigation dissecting how sandbox misconfigurations and credential mismanagement in vibe-coding agents leaked sensitive user secrets. It provides critical hardening guidelines for any team deploying autonomous code generation tools internally."
+      },
+      {
+        "name": "The Verge: Jensen Huang's Resignation and the Nvidia China Crisis",
+        "url": "https://www.theverge.com/column/1033943/jensen-huang-nvidia-china-spying-scandal-resignation",
+        "description": "A comprehensive deep dive examining the intertwining forces of export evasion, circular financing allegations, and boardroom fallout that forced out tech's longest-tenured founder-CEO. It provides essential historical and geopolitical context on the AI hardware supply chain."
+      },
+      {
+        "name": "US Bureau of Industry and Security: Export Administration Regulations",
+        "url": "https://www.bis.doc.gov/index.php/regulations/export-administration-regulations-ear",
+        "description": "The primary regulatory source governing international advanced semiconductor transfer and export compliance thresholds. Understanding these statutory definitions clarifies how hardware-fingerprinted model weights trigger congressional subpoenas and executive liability."
       }
     ],
     "research_trackers": [
@@ -646,6 +671,11 @@
         "name": "Hugging Face Diffusers Repository",
         "url": "https://github.com/huggingface/diffusers",
         "description": "The standard open-source library supporting next-generation diffusion pipelines, including day-one integration for architectures like FLUX.3 Image Klein. It is the go-to hands-on codebase for running, fine-tuning, and deploying modern image synthesis models."
+      },
+      {
+        "name": "LangChain Open Source Repository",
+        "url": "https://github.com/langchain-ai/langchain",
+        "description": "Marking a major corporate valuation milestone, this ubiquitous agent orchestration framework provides the reference architecture for stateful multi-agent workflows. Reviewing the core codebase and LangGraph runtime helps developers build reliable, production-ready tool-use loops."
       }
     ],
     "communities": [
