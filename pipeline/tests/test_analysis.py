@@ -204,7 +204,6 @@ class TestGeminiRetries:
 
         ok = MagicMock()
         ok.text = "## Analysis"
-        ok.usage_metadata = None
         mock_client = MagicMock()
         mock_client.models.generate_content = MagicMock(side_effect=[
             _FakeAPIError(429, "RESOURCE_EXHAUSTED quota exceeded, limit: 0, model: pro"),
@@ -228,7 +227,6 @@ class TestGeminiRetries:
 
         ok = MagicMock()
         ok.text = "## Flash analysis"
-        ok.usage_metadata = None
         mock_client = MagicMock()
         mock_client.models.generate_content = MagicMock(side_effect=[
             _FakeAPIError(404, "NOT_FOUND model not found"),

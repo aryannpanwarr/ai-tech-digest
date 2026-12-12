@@ -24,7 +24,11 @@ TRANSIENT_CODES = {429, 500, 502, 503, 504}
 
 def _error_code(exc: Exception) -> int | None:
     code = getattr(exc, "code", None)
-    return code if isinstance(code, int) else None
+    if isinstance(code, int):
+        return code
+    # google-genai errors read like "503 UNAVAILABLE. {...}"
+    head = str(exc).split(" ", 1)[0]
+    return int(head) if head.isdigit() else None
 
 
 def _is_no_quota(exc: Exception) -> bool:
