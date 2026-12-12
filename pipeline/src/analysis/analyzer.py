@@ -1,5 +1,6 @@
 """Gemini API-based analysis pipeline using google-genai SDK."""
 
+import asyncio
 import json
 import os
 
@@ -11,6 +12,64 @@ from src.config import RawArticle
 # Model configuration
 FLASH_MODEL = os.getenv("GEMINI_FLASH_MODEL", "gemini-3.8-flash")
 PRO_MODEL = os.getenv("GEMINI_PRO_MODEL", "gemini-3.1-pro-preview")
+
+
+# Seconds to wait between tries when Gemini is busy (503) or briefly rate limited.
+# Override with GEMINI_RETRY_DELAYS="10,30,60" (comma separated, "0" in tests).
+RETRY_DELAYS = [
+    float(x) for x in os.getenv("GEMINI_RETRY_DELAYS", "15,30,60,120,240").split(",") if x.strip()
+]
+TRANSIENT_CODES = {429, 500, 502, 503, 504}
+
+
+def _error_code(exc: Exception) -> int | None:
+    code = getattr(exc, "code", None)
+    return code if isinstance(code, int) else None
+
+
+def _is_no_quota(exc: Exception) -> bool:
+    """True when the model has no quota at all on this key (free tier "limit: 0").
+
+    Waiting won't help, so the caller should move to the next model straight away.
+    """
+    return _error_code(exc) == 429 and "limit: 0" in str(exc)
+
+
+async def _generate(client: genai.Client, models: list[str], label: str, **kwargs):
+    """Call generate_content, retrying busy/rate-limited errors with backoff.
+
+    Tries each model in order. A model with no quota is skipped at once; a busy
+    model (503 and friends) is retried after each delay in RETRY_DELAYS before
+    moving on. Any other error moves to the next model, or is raised on the last.
+    """
+    last_exc: Exception | None = None
+    for i, model in enumerate(models):
+        has_fallback = i < len(models) - 1
+        for attempt in range(len(RETRY_DELAYS) + 1):
+            try:
+                return client.models.generate_content(model=model, **kwargs)
+            except Exception as e:  # google.genai.errors.APIError carries .code
+                last_exc = e
+                code = _error_code(e)
+                if _is_no_quota(e):
+                    print(f"  {label}: {model} has no quota on this key, skipping it")
+                    break
+                if code not in TRANSIENT_CODES:
+                    if has_fallback:
+                        # e.g. a retired preview model (404): use the next model.
+                        print(f"  {label}: {model} failed ({e}), trying {models[i + 1]}")
+                        break
+                    raise
+                if attempt < len(RETRY_DELAYS):
+                    delay = RETRY_DELAYS[attempt]
+                    print(f"  {label}: {model} returned {code}, retrying in {delay:g}s "
+                          f"(try {attempt + 2} of {len(RETRY_DELAYS) + 1})")
+                    await asyncio.sleep(delay)
+                else:
+                    print(f"  {label}: {model} still failing with {code} after "
+                          f"{len(RETRY_DELAYS) + 1} tries")
+    assert last_exc is not None
+    raise last_exc
 
 
 def _get_client() -> genai.Client:
@@ -109,8 +168,10 @@ async def triage_articles(articles: list[RawArticle]) -> dict:
 
     for attempt in range(2):
         try:
-            response = client.models.generate_content(
-                model=FLASH_MODEL,
+            response = await _generate(
+                client,
+                [FLASH_MODEL],
+                "Triage",
                 contents=[
                     {"role": "user", "parts": [{"text": f"{TRIAGE_PROMPT}\n\n{user_message}"}]}
                 ],
@@ -132,11 +193,6 @@ async def triage_articles(articles: list[RawArticle]) -> dict:
         except json.JSONDecodeError:
             if attempt == 0:
                 print("  Triage JSON parse failed, retrying...")
-                continue
-            raise
-        except Exception as e:
-            if attempt == 0:
-                print(f"  Triage error, retrying: {e}")
                 continue
             raise
 
@@ -174,32 +230,26 @@ async def deep_analysis(triage: dict, articles: list[RawArticle]) -> str:
     source_json = json.dumps(source_material, indent=2)
     user_message = f"Triaged stories:\n{stories_context}\n\nSource material:\n{source_json}"
 
-    # Pro is a preview model and may be retired; fall back to Flash on the retry.
-    for attempt, model in enumerate([PRO_MODEL, FLASH_MODEL]):
-        try:
-            response = client.models.generate_content(
-                model=model,
-                contents=[
-                    {"role": "user", "parts": [{"text": f"{ANALYSIS_PROMPT}\n\n{user_message}"}]}
-                ],
-                config={
-                    "temperature": 0.7,
-                    "max_output_tokens": 32000,
-                },
-            )
+    # Pro is a preview model and may be retired or have no free quota; Flash is the fallback.
+    models = [PRO_MODEL] if PRO_MODEL == FLASH_MODEL else [PRO_MODEL, FLASH_MODEL]
+    response = await _generate(
+        client,
+        models,
+        "Analysis",
+        contents=[
+            {"role": "user", "parts": [{"text": f"{ANALYSIS_PROMPT}\n\n{user_message}"}]}
+        ],
+        config={
+            "temperature": 0.7,
+            "max_output_tokens": 32000,
+        },
+    )
 
-            if hasattr(response, "usage_metadata"):
-                usage = response.usage_metadata
-                print(f"  Analysis tokens — input: {usage.prompt_token_count}, output: {usage.candidates_token_count}")
+    if hasattr(response, "usage_metadata"):
+        usage = response.usage_metadata
+        print(f"  Analysis tokens — input: {usage.prompt_token_count}, output: {usage.candidates_token_count}")
 
-            return response.text
-        except Exception as e:
-            if attempt == 0:
-                print(f"  Analysis error with {model}, retrying with {FLASH_MODEL}: {e}")
-                continue
-            raise
-
-    return ""
+    return response.text or ""
 
 
 async def curate_resources(triage: dict, articles: list[RawArticle]) -> dict:
@@ -219,8 +269,10 @@ async def curate_resources(triage: dict, articles: list[RawArticle]) -> dict:
 
     for attempt in range(2):
         try:
-            response = client.models.generate_content(
-                model=FLASH_MODEL,
+            response = await _generate(
+                client,
+                [FLASH_MODEL],
+                "Resources",
                 contents=[
                     {"role": "user", "parts": [{"text": f"{RESOURCES_PROMPT}\n\n{user_message}"}]}
                 ],
@@ -241,11 +293,6 @@ async def curate_resources(triage: dict, articles: list[RawArticle]) -> dict:
         except json.JSONDecodeError:
             if attempt == 0:
                 print("  Resources JSON parse failed, retrying...")
-                continue
-            raise
-        except Exception as e:
-            if attempt == 0:
-                print(f"  Resources error, retrying: {e}")
                 continue
             raise
 

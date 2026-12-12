@@ -1,6 +1,7 @@
 """Entry point — orchestrates the full weekly digest pipeline."""
 
 import asyncio
+import os
 import sys
 
 from dotenv import load_dotenv
@@ -90,9 +91,14 @@ async def run_pipeline():
     post_path = write_post(triage, analysis, resources, source_articles=unique)
     update_resources(resources)
 
-    # 7. Git commit and push
+    # 7. Git commit and push (skipped for a dry run, e.g. a manual test run)
     print("\n[7/7] Git publish...")
-    git_publish()
+    if os.getenv("DIGEST_DRY_RUN", "").lower() in ("1", "true", "yes"):
+        print("  Dry run: skipping git publish")
+        print("\n--- Analysis preview ---")
+        print(analysis[:1500])
+    else:
+        git_publish()
 
     print("\n" + "=" * 60)
     print(f"Done! Published: {post_path}")

@@ -183,3 +183,92 @@ class TestAnalyzer:
 
         assert "resources" in result
         assert len(result["resources"]) == 1
+
+
+# --- Retry / fallback tests ---
+
+class _FakeAPIError(Exception):
+    def __init__(self, code: int, message: str):
+        super().__init__(f"{code} {message}")
+        self.code = code
+
+
+def _stories_triage():
+    return {"stories": [{"title": "Story", "source_article_indices": [0]}]}
+
+
+class TestGeminiRetries:
+    @pytest.mark.asyncio
+    async def test_analysis_retries_busy_flash_then_succeeds(self):
+        from src.analysis import analyzer
+
+        ok = MagicMock()
+        ok.text = "## Analysis"
+        ok.usage_metadata = None
+        mock_client = MagicMock()
+        mock_client.models.generate_content = MagicMock(side_effect=[
+            _FakeAPIError(429, "RESOURCE_EXHAUSTED quota exceeded, limit: 0, model: pro"),
+            _FakeAPIError(503, "UNAVAILABLE high demand"),
+            _FakeAPIError(503, "UNAVAILABLE high demand"),
+            ok,
+        ])
+
+        with patch("src.analysis.analyzer._get_client", return_value=mock_client), \
+             patch.object(analyzer, "RETRY_DELAYS", [0, 0, 0]):
+            result = await analyzer.deep_analysis(_stories_triage(), _make_articles(2))
+
+        assert result == "## Analysis"
+        models = [c.kwargs["model"] for c in mock_client.models.generate_content.call_args_list]
+        # Pro is tried once (no quota), then Flash until it answers.
+        assert models == [analyzer.PRO_MODEL] + [analyzer.FLASH_MODEL] * 3
+
+    @pytest.mark.asyncio
+    async def test_analysis_falls_back_when_pro_is_retired(self):
+        from src.analysis import analyzer
+
+        ok = MagicMock()
+        ok.text = "## Flash analysis"
+        ok.usage_metadata = None
+        mock_client = MagicMock()
+        mock_client.models.generate_content = MagicMock(side_effect=[
+            _FakeAPIError(404, "NOT_FOUND model not found"),
+            ok,
+        ])
+
+        with patch("src.analysis.analyzer._get_client", return_value=mock_client), \
+             patch.object(analyzer, "RETRY_DELAYS", [0]):
+            result = await analyzer.deep_analysis(_stories_triage(), _make_articles(2))
+
+        assert result == "## Flash analysis"
+
+    @pytest.mark.asyncio
+    async def test_gives_up_after_all_retries(self):
+        from src.analysis import analyzer
+
+        mock_client = MagicMock()
+        mock_client.models.generate_content = MagicMock(
+            side_effect=_FakeAPIError(503, "UNAVAILABLE high demand")
+        )
+
+        with patch("src.analysis.analyzer._get_client", return_value=mock_client), \
+             patch.object(analyzer, "RETRY_DELAYS", [0, 0]):
+            with pytest.raises(_FakeAPIError):
+                await analyzer.triage_articles(_make_articles(2))
+
+        assert mock_client.models.generate_content.call_count == 3
+
+    @pytest.mark.asyncio
+    async def test_non_transient_error_is_not_retried(self):
+        from src.analysis import analyzer
+
+        mock_client = MagicMock()
+        mock_client.models.generate_content = MagicMock(
+            side_effect=_FakeAPIError(400, "INVALID_ARGUMENT")
+        )
+
+        with patch("src.analysis.analyzer._get_client", return_value=mock_client), \
+             patch.object(analyzer, "RETRY_DELAYS", [0, 0]):
+            with pytest.raises(_FakeAPIError):
+                await analyzer.curate_resources(_stories_triage(), _make_articles(2))
+
+        assert mock_client.models.generate_content.call_count == 1
