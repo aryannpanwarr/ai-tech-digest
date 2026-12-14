@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-15",
+  "last_updated": "2026-12-14",
   "categories": {
     "newsletters": [
       {
@@ -391,6 +391,26 @@
         "name": "US Bureau of Industry and Security: Export Administration Regulations",
         "url": "https://www.bis.doc.gov/index.php/regulations/export-administration-regulations-ear",
         "description": "The primary regulatory source governing international advanced semiconductor transfer and export compliance thresholds. Understanding these statutory definitions clarifies how hardware-fingerprinted model weights trigger congressional subpoenas and executive liability."
+      },
+      {
+        "name": "Introducing GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "description": "Read the official primary announcement detailing technical breakthroughs in multimodal generation, 3D spatial intelligence, and automated creative workflows. It provides essential architectural context directly from the lab that trained the model."
+      },
+      {
+        "name": "How Mozilla Used GPT-6 Cyber to Find 146 Firefox Bugs",
+        "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+        "description": "A technical case study illustrating how autonomous AI agents audit complex systems-level C++ codebases to catch critical zero-days before exploitation. It offers direct operational insight into defensive AI agent deployment."
+      },
+      {
+        "name": "OpenAI's Water and Power Numbers: Unpacking Hyperscale Disclosures",
+        "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+        "description": "A rigorous, long-form investigative analysis exploring what current corporate disclosures omit about localized power grids and cooling footprints. It cuts past marketing claims to evaluate the true physical constraints of scaling compute."
+      },
+      {
+        "name": "Anthropic's Responsible Scaling Policy",
+        "url": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+        "description": "A foundational policy framework defining how frontier AI developers set testable security thresholds, manage autonomous agent risks, and establish usage bans against cracking critical cryptography."
       }
     ],
     "research_trackers": [
@@ -676,6 +696,21 @@
         "name": "LangChain Open Source Repository",
         "url": "https://github.com/langchain-ai/langchain",
         "description": "Marking a major corporate valuation milestone, this ubiquitous agent orchestration framework provides the reference architecture for stateful multi-agent workflows. Reviewing the core codebase and LangGraph runtime helps developers build reliable, production-ready tool-use loops."
+      },
+      {
+        "name": "The Lean 4 Interactive Theorem Prover",
+        "url": "https://lean-lang.org/",
+        "description": "The foundational open-source language and proof assistant driving modern breakthroughs in AI-assisted formal verification and number theory. It is the premier hands-on tool for engineers and mathematicians testing machine-checked proofs."
+      },
+      {
+        "name": "Kaggle and Google AI Evaluation Intensive",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+        "description": "A hands-on program teaching engineers how to rigorously benchmark model capabilities, agent behavior, and synthetic text quality. This is vital practical knowledge as generative output outpaces human-authored internet data."
+      },
+      {
+        "name": "Google SynthID: Watermarking and Detecting AI-Generated Content",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "description": "Direct updates from Google DeepMind on state-of-the-art cryptographic watermarking across audio, text, and visual outputs. It details how foundational systems verify provenance against massive synthetic data floods."
       }
     ],
     "communities": [
