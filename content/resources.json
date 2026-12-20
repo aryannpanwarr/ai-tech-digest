@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-20",
   "categories": {
     "newsletters": [
       {
@@ -21,6 +21,11 @@
         "url": "https://thegradientpub.substack.com/",
         "description": "In-depth interviews with AI researchers and practitioners.",
         "frequency": "weekly"
+      },
+      {
+        "name": "The year AI got better, and the backlash got worse",
+        "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+        "description": "A deep-dive journalistic post-mortem examining developer friction against major frontier labs, safety restriction blowback, and the widening chasm between corporate alignment policies and open-source practitioners."
       }
     ],
     "youtube_channels": [
@@ -411,6 +416,26 @@
         "name": "Anthropic's Responsible Scaling Policy",
         "url": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
         "description": "A foundational policy framework defining how frontier AI developers set testable security thresholds, manage autonomous agent risks, and establish usage bans against cracking critical cryptography."
+      },
+      {
+        "name": "Introducing GPT-Live-1.2 with full-duplex video",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2",
+        "description": "This official announcement explains the real-time audio and visual streaming architecture enabling ChatGPT to process live camera feeds with low latency. It is essential reading for understanding how conversational interfaces are evolving into multimodal co-pilots."
+      },
+      {
+        "name": "Advancing frontier cyber defense with Gemini Titanium",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "description": "Google DeepMind's official introduction to Gemini Titanium outlines how frontier models are being customized for autonomous red teaming, patching, and vulnerability hunting. It provides crucial insight into the dual-use security landscape shaping modern AI policy."
+      },
+      {
+        "name": "How we built Intelligent UI in ChatGPT",
+        "url": "https://openai.com/index/how-we-built-intelligent-ui",
+        "description": "An engineering deep-dive into how OpenAI dynamically generates interactive user interface components directly from model completions. Frontend engineers and agent builders will find concrete patterns for bridging unstructured model outputs with structured UI components."
+      },
+      {
+        "name": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+        "description": "A comprehensive executive and technical summary tracking the transition of frontier models from simple predictors to autonomous agents across science and robotics. It serves as an evergreen orientation to state-of-the-art benchmarks and multi-agent coordination."
       }
     ],
     "research_trackers": [
@@ -489,6 +514,11 @@
         "name": "OpenAI: Sharing AI Progress in Mathematics",
         "url": "https://openai.com/index/sharing-ai-progress-in-mathematics",
         "description": "Primary research report detailing frontier model solutions to open mathematical conjectures alongside verified Lean proof formalizations. Essential reading for researchers tracking automated theorem proving and machine reasoning verification."
+      },
+      {
+        "name": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "description": "A primary research study from OpenAI addressing the critical bottleneck of agent safety: quantifying whether human overseers can genuinely detect subtle errors in autonomous research loops. It provides an empirical framework for evaluating governance over agentic workflows."
       }
     ],
     "tools": [
@@ -711,6 +741,11 @@
         "name": "Google SynthID: Watermarking and Detecting AI-Generated Content",
         "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
         "description": "Direct updates from Google DeepMind on state-of-the-art cryptographic watermarking across audio, text, and visual outputs. It details how foundational systems verify provenance against massive synthetic data floods."
+      },
+      {
+        "name": "Introducing EmbeddingGemma for Biomedicine",
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "description": "A primary announcement and technical overview of Google DeepMind's open biomedical embedding model. It offers immediate utility for practitioners building clinical semantic search, retrieval-augmented generation (RAG), and medical literature classification systems."
       }
     ],
     "communities": [
