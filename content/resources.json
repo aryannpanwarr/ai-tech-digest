@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-27",
   "categories": {
     "newsletters": [
       {
@@ -436,6 +436,31 @@
         "name": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
         "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
         "description": "A comprehensive executive and technical summary tracking the transition of frontier models from simple predictors to autonomous agents across science and robotics. It serves as an evergreen orientation to state-of-the-art benchmarks and multi-agent coordination."
+      },
+      {
+        "name": "Anthropic: Piloting a Speed Limit on AI Self-Improvement",
+        "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+        "description": "Anthropic's primary technical release outlining empirical thresholds and governance controls for automated, recursive model refinement. It is essential reading for understanding how frontier labs measure and constrain autonomous developer agents internally."
+      },
+      {
+        "name": "Anthropic: Updating Claude's Constitution",
+        "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+        "description": "The authoritative primary document detailing the revised behavioral and alignment principles behind Claude Opus 5.6 and Sonnet 5.6. It directly clarifies the mechanics driving recent guardrail calibrations and refusal surface area."
+      },
+      {
+        "name": "OpenAI: An Update on OpenAI's Approach to Safety Cases",
+        "url": "https://openai.com/index/openai-safety-cases-update",
+        "description": "A foundational framework paper demonstrating how frontier labs construct auditable, empirical risk evaluations before high-capability deployments. It provides essential context for the ongoing industry and regulatory debates surrounding external oversight agencies."
+      },
+      {
+        "name": "Epoch AI: Quantitative Dynamics of the Open-Weight Capability Lag",
+        "url": "https://epochai.org",
+        "description": "Epoch AI's empirical research analyzing hardware constraints and latency intervals between proprietary frontier baselines and consumer-run models. It gives engineering teams hard data on when local open-weight models become viable replacements for proprietary APIs."
+      },
+      {
+        "name": "Liquid AI: Up to 4.5x Faster LFM3 on Laptops and Phones with DFlash2 Drafters",
+        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+        "description": "A hands-on technical breakdown of speculative decoding optimizations applied to non-transformer architectures on consumer hardware. It provides actionable implementation details for reducing local agent inference latency without sacrificing output fidelity."
       }
     ],
     "research_trackers": [
@@ -746,6 +771,16 @@
         "name": "Introducing EmbeddingGemma for Biomedicine",
         "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
         "description": "A primary announcement and technical overview of Google DeepMind's open biomedical embedding model. It offers immediate utility for practitioners building clinical semantic search, retrieval-augmented generation (RAG), and medical literature classification systems."
+      },
+      {
+        "name": "Lean 4 Interactive Theorem Prover and Programming Language",
+        "url": "https://github.com/leanprover/lean4",
+        "description": "The mathematical proof language and environment behind recent AI breakthroughs in solving and formalizing open mathematical conjectures. It is the premier tool for developers and researchers exploring neuro-symbolic verification and hallucination-free reasoning."
+      },
+      {
+        "name": "Model Context Protocol (MCP) Open Specification and SDKs",
+        "url": "https://github.com/modelcontextprotocol",
+        "description": "The open standard standardizing context exchange and tool invocation between desktop apps, external services, and frontier LLMs. It is required reading for engineers building multi-tool harnesses and analyzing composition vulnerabilities across agent skillchains."
       }
     ],
     "communities": [
